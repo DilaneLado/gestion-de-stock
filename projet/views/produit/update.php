@@ -7,13 +7,53 @@ $produit= $produitdb->read($id_produit);
 
 <style>
 
-    .form-container {
+   .form-container {
       max-width: 600px;
-      background: #fff;
+      margin: auto;
+      background: rgba(255 255 255 / 0.05);
       padding: 30px;
       border-radius: 12px;
-      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-      margin: auto;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+      border: 1px solid rgba(255 255 255 / 0.1);
+      backdrop-filter: blur(15px);
+    }
+    h3 {
+      color: #fff;
+      margin-bottom: 30px;
+      text-align: center;
+      border-bottom: 1px solid rgba(255 255 255 / 0.15);
+      padding-bottom: 8px;
+    }
+    label.form-label {
+      color: #ccc;
+      font-weight: 500;
+    }
+    .form-control, .form-select {
+      background: rgba(255 255 255 / 0.1);
+      border: 1px solid rgba(255 255 255 / 0.25);
+      color: #eee;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+      background: rgba(255 255 255 / 0.15);
+      border-color: #4a90e2;
+      color: black;
+      box-shadow: 0 0 8px #4a90e2aa;
+      outline: none;
+    }
+    ::placeholder {
+      color: #bbb;
+      opacity: 1;
+    }
+    .btn-primary {
+      background-color: #4a90e2;
+      border: none;
+      box-shadow: 0 4px 12px rgba(74, 144, 226, 0.5);
+      transition: background-color 0.3s ease;
+    }
+    .btn-primary:hover {
+      background-color: #357abd;
+      box-shadow: 0 6px 16px rgba(53, 122, 189, 0.8);
     }
   </style>
 </head>
@@ -43,10 +83,7 @@ $produit= $produitdb->read($id_produit);
         <input type="number" name="quantite_initiale" value="<?= $produit->quantite_finale?>"  class="form-control" step="1" min="0" required>
       </div>
 
-      <div class="mb-3">
-        <label class="form-label">Quantité finale</label>
-        <input type="number" name="quantite_finale" value="<?= $produit->quantite_finale?>" class="form-control" step="1" min="0" required>
-      </div>
+     
 
       <div class="mb-3">
         <label class="form-label">Seuil d'alerte</label>

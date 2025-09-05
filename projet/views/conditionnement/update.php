@@ -3,12 +3,6 @@ $idcondi=$_GET['key'];
 
 $condi=$condidb->Read($idcondi);
 $produits=$produitdb->readAll();
-
-var_dump($condi);
-
-
-
-
 ?>
 
 
@@ -45,8 +39,8 @@ var_dump($condi);
                             <?php foreach ($produits as $p): ?>
                                 <option value="<?= $p->id_produit ?>"
                                <?php  if ($condi->id_produit==$p->id_produit):?> 
-									selected 
-								<?php endif; ?> >
+                                  selected 
+                                <?php endif; ?> >
                                     <?= $p->nom ?>
                                 </option>
                             <?php endforeach; ?>

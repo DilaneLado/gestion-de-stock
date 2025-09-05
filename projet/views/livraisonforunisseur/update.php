@@ -1,145 +1,170 @@
 <?php 
-$idcondi=$_GET['key'];
+$idlivre = $_GET['key'];
 
-$condi=$condidb->Read($idcondi);
-$produits=$produitdb->readAll();
+$livre = $livraisonfournidb->Read($idlivre);
 
-var_dump($condi);
+$commande = $commandedb->ReadAll();
+$fournisseurs = $fournisseurdb->readAll();
 
-
-
-
+// Séparer les idcommande sélectionnés en tableau
+$ids_commande = explode(',', $livre->idcommande);
 ?>
 
-
 <div class="form-container shadow" style="max-width:900px; margin: auto;">
-  <form method="post" action="controller/conditionnementcontroller.php?action=create" style="position:relative;z-index:2;">
+  <form method="post" action="controller/livraisonfournisseurcontroller.php?action=update" style="position:relative;z-index:2;">
     <div class="text-center mb-3">
-      <i class="bi bi-box-seam" style="font-size:3rem; color:#60a5fa;"></i>
-      <div class="form-title">Ajouter un Conditionnement</div>
-      <!-- <div class="form-subtitle">
-        Choisissez un produit, définissez son conditionnement et son prix unitaire. Ce formulaire vous permet de gérer efficacement vos stocks en fractionnant les produits.
-      </div> -->
+      <i class="bi bi-truck" style="font-size:3rem; color:#60a5fa;"></i>
+      <div class="form-title">Modifier la Livraison</div>
     </div>
 
+    <div class="d-flex justify-content-end m-3">
+      <a href="app.php?vue=livraison_fournisseur">Voir les livraisons</a>
+    </div>
 
-   <div class="d-flex justify-content-end m-5">
-  <a href="app.php?vue=condi" class="">Voir liste produit</a>
-</div>
-       <div class="row g-3 mb-3 align-items-end">
-      <div class="col-md-8">
-        <label class="form-label" for="nom_conditionnement">id</label>
-        <div class="input-group">
-          <span class="input-group-text"><i class="bi bi-box"></i></span>
-          <input type="text" class="form-control" id="idcondi" name="idcondi"value="<?=$condi->idcondi?>" placeholder="Ex : Carton, Paquet..." required>
-        </div>
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label">ID</label>
+        <input type="text" class="form-control" id="idlivre" name="idlivre" value="<?= $livre->idlivre ?>" readonly required>
       </div>
-    <!-- Recherche produit -->
-    <label for="searchInput" class="form-label">Rechercher un produit</label>
-    <input type="text" id="searchInput" placeholder="Tapez pour filtrer la liste..." autocomplete="off" class="form-control mb-2">
+    </div>
+
+    <!-- Recherche fournisseur -->
+    <label for="searchFournisseur" class="form-label">Rechercher un fournisseur</label>
+    <input type="text" id="searchFournisseur" placeholder="Tapez pour filtrer..." class="form-control mb-2">
 
     <div class="mb-4">
-      <label class="form-label" for="id_produit">Produit</label>
-      <select class="form-select" id="" name="id_produit" required>
-                            <option value="">Sélectionner un produit</option>
-                            <?php foreach ($produits as $p): ?>
-                                <option value="<?= $p->id_produit ?>"
-                               <?php  if ($condi->id_produit==$p->id_produit):?> 
-									selected 
-								<?php endif; ?> >
-                                    <?= $p->nom ?>
-                                </option>
-                            <?php endforeach; ?>
-                        </select>
+      <label class="form-label" for="idfournisseur">Fournisseur</label>
+      <select class="form-select" name="idfournisseur" id="idfournisseur" required>
+        <option value="">Sélectionner un fournisseur</option>
+        <?php foreach ($fournisseurs as $f): ?>
+          <option value="<?= htmlspecialchars($f->idfournisseur) ?>" 
+            <?= ($livre->idfournisseur == $f->idfournisseur) ? 'selected' : '' ?>>
+            <?= htmlspecialchars($f->nom) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
     </div>
 
- 
-    <div class="row g-3 mb-3 align-items-end">
-      <div class="col-md-8">
-        <label class="form-label" for="nom_conditionnement">Nom conditionnement</label>
-        <div class="input-group">
-          <span class="input-group-text"><i class="bi bi-box"></i></span>
-          <input type="text" class="form-control" id="nom_conditionnement" value="<?=$condi->nom_conditionnement?>" name="nom_conditionnement" placeholder="Ex : Carton, Paquet..." required>
-        </div>
-      </div>
+    <!-- Recherche commande -->
+    <label for="searchInput" class="form-label">Rechercher une commande</label>
+    <input type="text" id="searchInput" placeholder="Tapez pour filtrer..." class="form-control mb-2">
 
-      <div class="col-md-4">
-        <label class="form-label" for="unite">Unité</label>
-        <select name="unite" id="unite" class="form-select" required>
-          <option class="text-dark">-- Choisir une unité --</option>
-          <option  class="text-dark"    <?php if($condi->unite == 'pièce'){?>selected <?php }?> value="pièce">Pièce</option>
-          <option  class="text-dark"   <?php if($condi->unite == 'kg'){?>selected <?php }?> value="kg">Kilogramme (kg)</option>
-          <option class="text-dark"     <?php if($condi->unite == 'g'){?>selected <?php }?> value="g">Gramme (g)</option>
-          <option class="text-dark"    <?php if($condi->unite == 'litre'){?>selected <?php }?> value="litre">Litre (L)</option>
-          <option class="text-dark"   <?php if($condi->unite == 'ml'){?>selected <?php }?> value="ml">Millilitre (mL)</option>
-          <option class="text-dark"     <?php if($condi->unite == 'mètre'){?>selected <?php }?> value="mètre">Mètre (m)</option>
-          <option class="text-dark"    <?php if($condi->unite == 'paquet'){?>selected <?php }?> value="paquet">Paquet</option>
-          <option class="text-dark"    <?php if($condi->unite == 'boite'){?>selected <?php }?> value="boîte">Boîte</option>
-          <option class="text-dark"    <?php if($condi->unite == 'sachet'){?>selected <?php }?> value="sachet">Sachet</option>
+    <div class="mb-4">
+      <label class="form-label" for="idcommande">Commandes</label>
+      <select class="form-select" id="idcommande" name="idcommande[]" multiple required>
+        <?php foreach ($commande as $p): ?>
+          <option 
+            value="<?= htmlspecialchars($p->idcommande) ?>" 
+            data-qte="<?= htmlspecialchars($p->qte) ?>"
+            <?php if (in_array($p->idcommande, $ids_commande)) echo 'selected'; ?>>
+            <?= htmlspecialchars($p->nom) . ' | Qte: ' . $p->qte ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+      <small class="text-muted">Ctrl ou Maj pour multisélection</small>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-6">
+        <label class="form-label">Quantité livrée</label>
+        <input type="text" class="form-control" id="" value="<?= $livre->quantite_livree ?>" name="quantite_livree"  required>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Type Approvisionnement</label>
+        <select class="form-select" id="type_appro" name="type_appro" required>
+          <option value="" disabled>Sélectionner un type</option>
+          <option value="avec paiement" <?= $livre->type_appro == 'avec paiement' ? 'selected' : '' ?>>Avec Paiement</option>
+          <option value="sans paiement" <?= $livre->type_appro == 'sans paiement' ? 'selected' : '' ?>>Sans Paiement</option>
         </select>
       </div>
     </div>
 
-    <div class="row g-3 mb-3 align-items-end">
-      <div class="col-md-6">
-        <label class="form-label" for="capacite">Capacité</label>
-        <div class="input-group">
-          <span class="input-group-text"><i class="bi bi-grid-3x3-gap"></i></span>
-          <input type="number" class="form-control" id="capacite" value="<?=$condi->capacite?>" name="capacite" min="1" placeholder="Ex : 10" required>
-        </div>
-      </div>
-
-      <div class="col-md-6">
-        <label class="form-label" for="prix_unitaire">Prix unitaire</label>
-        <div class="input-group">
-          <span class="input-group-text"><i class="bi bi-currency-dollar"></i></span>
-          <input type="number" class="form-control" id="prix_unitaire" value="<?=$condi->prix_unitaire?>" name="prix_unitaire" min="0" step="0.01" placeholder="Ex : 1500.00" required>
-        </div>
-      </div>
-    </div>
+    <input type="hidden" name="type_livraison" id="type_livraison" value="<?= $livre->type_livraison ?>">
+    <input type="hidden" name="statut" id="statut_livraison" value="<?= $livre->statut ?>">
+    <input type="hidden" name="id_produit" id="id_produit">
 
     <div class="d-flex justify-content-end gap-2 mt-4">
-      <button type="reset" class="btn btn-outline-danger">
-        <i class="bi bi-x-lg"></i> Annuler
-      </button>
-      <button type="submit" class="btn btn-primary">
-        <i class="bi bi-check-lg"></i> Modifer le conditionnement
-      </button>
+      <button type="reset" class="btn btn-outline-danger">Annuler</button>
+      <button type="submit" class="btn btn-primary">Mettre à jour</button>
     </div>
   </form>
 </div>
 
 <script>
-  const searchInput = document.getElementById('searchInput');
-  const select = document.getElementById('id_produit');
-  
-  // Sauvegarde des options originales (hors option vide)
-  const allOptions = Array.from(select.options).filter(opt => opt.value !== "");
+  const fournisseurSelect = document.getElementById('idfournisseur');
+  const commandeSelect = document.getElementById('idcommande');
+  const searchFournisseur = document.getElementById('searchFournisseur');
+  const searchCommande = document.getElementById('searchInput');
+  const quantiteLivree = document.getElementById('quantite_livree');
+  const typeLivraison = document.getElementById('type_livraison');
+  const statutLivraison = document.getElementById('statut_livraison');
+  const idProduitInput = document.getElementById('id_produit');
 
-  searchInput.addEventListener('input', function() {
-    const filter = this.value.toLowerCase();
-    
-    // Vider le select sauf option vide (remettre la première option)
-    select.innerHTML = '';
-    const emptyOption = document.createElement('option');
-    emptyOption.value = '';
-    emptyOption.textContent = 'Sélectionner un produit';
-    select.appendChild(emptyOption);
+  const allFournisseurs = Array.from(fournisseurSelect.options);
+  const allCommandes = Array.from(commandeSelect.options);
 
-    // Ajouter uniquement les options correspondant au filtre
-    allOptions.forEach(option => {
-      if (option.text.toLowerCase().includes(filter)) {
-        select.appendChild(option);
+  searchFournisseur.addEventListener('input', () => {
+    const filter = searchFournisseur.value.toLowerCase();
+    fournisseurSelect.innerHTML = '<option value="">Sélectionner un fournisseur</option>';
+    allFournisseurs.forEach(opt => {
+      if (opt.text.toLowerCase().includes(filter)) {
+        fournisseurSelect.appendChild(opt);
       }
     });
+  });
 
-    // Remettre à zéro la sélection
-    select.value = '';
+  searchCommande.addEventListener('input', () => {
+    const filter = searchCommande.value.toLowerCase();
+    commandeSelect.innerHTML = '';
+    allCommandes.forEach(opt => {
+      if (opt.text.toLowerCase().includes(filter)) {
+        commandeSelect.appendChild(opt);
+      }
+    });
+  });
+
+  commandeSelect.addEventListener('change', () => {
+    const selected = Array.from(commandeSelect.selectedOptions);
+    let total = 0;
+    selected.forEach(opt => {
+      total += parseFloat(opt.getAttribute('data-qte')) || 0;
+    });
+    quantiteLivree.value = total;
+
+    // Tu m'as dit de ne PAS gérer id_produit (car ce n’est pas un attribut de commande)
+    // Donc on ne touche pas à id_produit
+
+    // Logique statut/type livraison
+    const qteCommandee = total;
+    const qteLivree = total;
+
+    if (qteLivree >= qteCommandee) {
+      typeLivraison.value = 'total';
+      statutLivraison.value = 'validée';
+    } else {
+      typeLivraison.value = 'partiel';
+      statutLivraison.value = 'en attente';
+    }
+  });
+
+  // Initialisation au chargement (préremplir champ hidden)
+  window.addEventListener('DOMContentLoaded', () => {
+    const selected = Array.from(commandeSelect.selectedOptions);
+    let total = 0;
+    selected.forEach(opt => {
+      total += parseFloat(opt.getAttribute('data-qte')) || 0;
+    });
+    quantiteLivree.value = total;
+
+    const qteCommandee = total;
+    const qteLivree = total;
+
+    if (qteLivree >= qteCommandee) {
+      typeLivraison.value = 'total';
+      statutLivraison.value = 'validée';
+    } else {
+      typeLivraison.value = 'partiel';
+      statutLivraison.value = 'en attente';
+    }
   });
 </script>
-
-
-
-
-
-

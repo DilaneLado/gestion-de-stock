@@ -109,8 +109,46 @@
       border-color: #fff;
     }
   </style>
-</head>
-<body>
+
+
+<?php
+
+$totalProduits = $produitdb->countproduit();
+$nouveauxProduits = $produitdb->countToday();
+$ruptures = $produitdb->countRuptures();
+
+
+
+// gestion du graphe
+$stock = $stockdb->ReadAll();
+$entrees = [];
+$sorties = [];
+
+$enters=0;
+$sortes=0;
+
+foreach ($stock as $row) {
+    $date = date('d M', strtotime($row->date)); // Format : 13 Juin
+    $entrees[$date] = ($entrees[$date] ?? 0) + $row->entre;
+    $sorties[$date] = ($sorties[$date] ?? 0) + $row->sortie;
+}
+
+foreach ($stock as $row) {
+    // Format : 13 Juin
+    $enters += $row->entre ?? 0;
+    $sortes += $row->sortie ?? 0;
+}
+
+// S'assurer que les dates soient triées dans l'ordre
+ksort($entrees);
+ksort($sorties);
+
+// Préparer les labels et datasets
+$labels = array_keys($entrees); // même chose pour sorties
+$entreeData = array_values($entrees);
+$sortieData = array_values($sorties);
+?>
+
   <div class="dashboard-container">
     <!-- LIGNE DE CARTES -->
     <div class="row g-4 mb-4">
@@ -119,8 +157,8 @@
           <div class="card-icon text-primary"><i class="bi bi-box-seam"></i></div>
           <div class="card-content">
             <h5>Total Produits</h5>
-            <h2>854</h2>
-            <span class="text-success">+12 ce jour</span>
+            <h2><?=$totalProduits->nombre?></h2>
+            <span class="text-success">+<?=$nouveauxProduits->total?></span>
           </div>
         </div>
       </div>
@@ -129,7 +167,7 @@
           <div class="card-icon text-success"><i class="bi bi-truck"></i></div>
           <div class="card-content">
             <h5>Entrées Stock</h5>
-            <h2>320</h2>
+            <h2><?=$enters?></h2>
             <span class="text-info">+20%</span>
           </div>
         </div>
@@ -139,7 +177,7 @@
           <div class="card-icon text-warning"><i class="bi bi-box-arrow-right"></i></div>
           <div class="card-content">
             <h5>Sorties Stock</h5>
-            <h2>275</h2>
+            <h2><?=$sortes?></h2>
             <span class="text-warning">-5%</span>
           </div>
         </div>
@@ -149,7 +187,7 @@
           <div class="card-icon text-danger"><i class="bi bi-exclamation-circle-fill"></i></div>
           <div class="card-content">
             <h5>Ruptures</h5>
-            <h2>6</h2>
+            <h2><?=$ruptures->total?></h2>
             <span class="text-danger">+2</span>
           </div>
         </div>
@@ -222,49 +260,53 @@
     </div>
   </div>
 
-  <!-- CHART.JS SCRIPT -->
-  <script>
-    const ctx = document.getElementById('stockChart').getContext('2d');
-    const stockChart = new Chart(ctx, {
-      type: 'line',
-      data: {
-        labels: ['01 Juin', '03 Juin', '05 Juin', '07 Juin', '09 Juin', '11 Juin', '13 Juin'],
-        datasets: [{
-          label: 'Entrées',
-          data: [100, 120, 140, 160, 180, 160, 190],
-          borderColor: '#0dcaf0',
-          backgroundColor: 'rgba(13, 202, 240, 0.2)',
-          tension: 0.4,
-          fill: true
-        },
-        {
-          label: 'Sorties',
-          data: [80, 100, 110, 130, 150, 145, 155],
-          borderColor: '#ffc107',
-          backgroundColor: 'rgba(255, 193, 7, 0.2)',
-          tension: 0.4,
-          fill: true
-        }]
+
+
+<script>
+  const ctx = document.getElementById('stockChart').getContext('2d');
+
+  const stockChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: <?= json_encode($labels) ?>,
+      datasets: [{
+        label: 'Entrées',
+        data: <?= json_encode($entreeData) ?>,
+        borderColor: '#0dcaf0',
+        backgroundColor: 'rgba(13, 202, 240, 0.2)',
+        tension: 0.4,
+        fill: true
       },
-      options: {
-        responsive: true,
-        plugins: {
-          legend: {
-            labels: { color: '#fff' }
-          }
+      {
+        label: 'Sorties',
+        data: <?= json_encode($sortieData) ?>,
+        borderColor: '#ffc107',
+        backgroundColor: 'rgba(255, 193, 7, 0.2)',
+        tension: 0.4,
+        fill: true
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: { color: '#fff' }
+        }
+      },
+      scales: {
+        x: {
+          ticks: { color: '#ccc' },
+          grid: { color: 'rgba(255,255,255,0.05)' }
         },
-        scales: {
-          x: {
-            ticks: { color: '#ccc' },
-            grid: { color: 'rgba(255,255,255,0.05)' }
-          },
-          y: {
-            ticks: { color: '#ccc' },
-            grid: { color: 'rgba(255,255,255,0.05)' }
-          }
+        y: {
+          ticks: { color: '#ccc' },
+          grid: { color: 'rgba(255,255,255,0.05)' }
         }
       }
-    });
-  </script>
-</body>
-</html>
+    }
+  });
+</script>
+
+
+
+

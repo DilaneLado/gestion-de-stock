@@ -1,14 +1,9 @@
 <?php 
-$idcondi=$_GET['key'];
+$commande=$_GET['key'];
 
-$condi=$condidb->Read($idcondi);
+$commande=$commandedb->Read($commande);
 $produits=$produitdb->readAll();
-
-var_dump($condi);
-
-
-
-
+$fournisseurs = $fournisseurdb->readAll();
 ?>
 
 
@@ -16,7 +11,7 @@ var_dump($condi);
   <form method="post" action="controller/conditionnementcontroller.php?action=create" style="position:relative;z-index:2;">
     <div class="text-center mb-3">
       <i class="bi bi-box-seam" style="font-size:3rem; color:#60a5fa;"></i>
-      <div class="form-title">Ajouter un Conditionnement</div>
+      <div class="form-title">Ajouter une commande</div>
       <!-- <div class="form-subtitle">
         Choisissez un produit, définissez son conditionnement et son prix unitaire. Ce formulaire vous permet de gérer efficacement vos stocks en fractionnant les produits.
       </div> -->
@@ -34,6 +29,21 @@ var_dump($condi);
           <input type="text" class="form-control" id="idcondi" name="idcondi"value="<?=$condi->idcondi?>" placeholder="Ex : Carton, Paquet..." required>
         </div>
       </div>
+
+       <div class="mb-4">
+      <label class="form-label" for="idfournisseur">Fournisseur</label>
+      <select class="form-select" name="idfournisseur" id="idfournisseur" required>
+        <?php foreach ($fournisseurs as $f): ?>
+          <option value="<?= htmlspecialchars($f->idfournisseur) ?>"
+      
+                               <?php  if ($commande->idfournisseur==$f->idfournisseur):?> 
+									selected 
+								<?php endif; ?> >
+            <?= htmlspecialchars($f->nom) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </div>
     <!-- Recherche produit -->
     <label for="searchInput" class="form-label">Rechercher un produit</label>
     <input type="text" id="searchInput" placeholder="Tapez pour filtrer la liste..." autocomplete="off" class="form-control mb-2">
@@ -44,7 +54,7 @@ var_dump($condi);
                             <option value="">Sélectionner un produit</option>
                             <?php foreach ($produits as $p): ?>
                                 <option value="<?= $p->id_produit ?>"
-                               <?php  if ($condi->id_produit==$p->id_produit):?> 
+                               <?php  if ($commande->id_produit==$p->id_produit):?> 
 									selected 
 								<?php endif; ?> >
                                     <?= $p->nom ?>

@@ -4,10 +4,7 @@ $produits=$produitdb->readAll();
 ?>
 
 <style>
-        body {
-            background: linear-gradient(120deg, #e3eafc 60%, #f8fafc 100%);
-            min-height: 100vh;
-        }
+     
         .form-container {
             max-width: 650px;
             margin: 6vh auto;

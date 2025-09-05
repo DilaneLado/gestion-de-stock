@@ -1,76 +1,61 @@
 <?php
-require_once '../service.php';
+require_once '../service.php';  // suppose que $clientdb est instancié ici
 
-// Instancier le modèle
+$action = $_GET['action'] ?? null;
 
 
-// Vérifier l'action
-$action = $_GET['action'];
-
-if ($action == 'create') {
+if ($action == 'update') {
+    $idclient = $_POST['idclient'] ?? null;
+    if (!$idclient) {
+        // Gérer erreur id manquant
+        $_SESSION['error'] = [
+            'type' => 'danger',
+            'message' => 'ID client manquant.'
+        ];
+        header('Location: ../app.php?vue=client');
+        exit;
+    }
 
     $clientData = [
-            'nom' => $_POST['nom'], 
-            'telephone' => $_POST['telephone'],   
-        ];
-        
-        // Créer le client
-        $clientdb->create($clientData);
+        'nom' => $_POST['nom'] ?? '',
+        'telephone' => $_POST['telephone'] ?? '',
+        'email' => $_POST['email'] ?? '',
+        'adresse' => $_POST['adresse'] ?? ''
+    ];
 
-   $_SESSION['error']= array(
-      'type' => 'success',
-      'message' => 'client ajouté avec succes.'
-   );
-   header('Location: ../app.php?vue=client');
+    $updated = $clientdb->update($idclient, $clientData);
 
+    $_SESSION['error'] = [
+        'type' => $updated ? 'success' : 'warning',
+        'message' => $updated ? 'Client modifié avec succès.' : 'Aucune modification effectuée.'
+    ];
+
+    header('Location: ../app.php?vue=client');
+    exit;
 }
 
 if ($action == 'delete') {
-
-    $idclient=$_GET['key'];
-        
-        // Créer le client
+    $idclient = $_GET['key'] ?? null;
+    if ($idclient) {
         $clientdb->delete($idclient);
-
-   $_SESSION['error']= array(
-      'type' => 'success',
-      'message' => 'client supprimer avec succes.'
-   );
-     header('Location: ../app.php?vue=client');
-
-}
-
-if ($action == 'update') {
-
- $idclient=$_POST['idclient'];
-    $clientData = [
-            'nom' => $_POST['nom'],
-            'telephone' => $_POST['telephone'],
-           
-            
+        $_SESSION['error'] = [
+            'type' => 'success',
+            'message' => 'Client supprimé avec succès.'
         ];
-        
-        // Créer le produit
-        $clientdb->update($idclient,$clientData);
+    } else {
+        $_SESSION['error'] = [
+            'type' => 'danger',
+            'message' => 'ID client manquant.'
+        ];
+    }
 
-   $_SESSION['error']= array(
-      'type' => 'success',
-      'message' => 'client Modifier avec succes.'
-   );
-   header('Location: ../app.php?vue=client');
-
+    header('Location: ../app.php?vue=client');
+    exit;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
+// Pour afficher la liste des clients permanents dans la vue client
+if ($action == 'list_permanent') {
+    $clients = $clientdb->getPermanents();
+    // Ici, tu passes $clients à ta vue ou tu fais echo JSON etc.
+}
 ?>

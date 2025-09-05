@@ -24,6 +24,21 @@
 			$req=$this->db->request($sql, $params);
 			return $this->db->recover($req,true);
 		}
+		
+public function getPrixUnitaire($id_produit){
+    $sql = "SELECT L.prix_unitaire FROM 
+            {$this->table} as P
+            LEFT JOIN produit as L on  P.id_produit=L.id_produit
+            WHERE P.id_produit=?";
+    $params = array($id_produit);
+    $req = $this->db->request($sql, $params);
+    return $this->db->recover($req, true);
+    
+}
+
+
+
+
 
     }
     

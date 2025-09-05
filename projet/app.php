@@ -53,7 +53,7 @@
     justify-content: center;
     align-items: center;
     max-height:150vh;
-    background-image:linear-gradient(rgba(0, 0, 0, 0.21),rgba(0,0,0,0.1)),url('image/3.avif');
+    background-image:linear-gradient(rgba(0, 0, 0, 0.43),rgba(0, 0, 0, 0.52)),url('image/leo.jpeg');
     background-position: center;
     background-size: cover;
     background-repeat: no-repeat;
@@ -149,12 +149,28 @@
         </a>
     </li>
 
-    <!-- PRODUIT -->
-    <li class="nav-item">
-        <a class="nav-link <?= $vue === 'produit' ? 'active' : '' ?>" href="app.php?vue=produit">
-            <i class="bi bi-shop me-2"></i> Boutique
+      <li class="nav-item">
+        <a class="nav-link <?= $vue === 'compte' ? 'active' : '' ?>" href="app.php?vue=compte">
+            <i class="bi bi-boxes me-2"></i> Compte Structure
         </a>
     </li>
+ <!-- PRODUIT -->
+<li class="nav-item">
+        <a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#produitMenu" role="button" aria-expanded="false" aria-controls="produitMenu">
+            <span><i class="bi bi-shop me-2"></i> Produits</span>
+            <i class="bi bi-chevron-down small"></i>
+        </a>
+        <div class="collapse <?= in_array($vue, ['produit', 'derive']) ? 'show' : '' ?>" id="produitMenu">
+            <ul class="nav flex-column ms-3">
+                <li><a class="nav-link <?= $vue === 'produit' ? 'active' : '' ?>" href="app.php?vue=produit"> Produits Source</a></li>
+                <li><a class="nav-link <?= $vue === 'derive' ? 'active' : '' ?>" href="app.php?vue=derive">Produits Derive </a></li>
+                
+    </li>
+            </ul>
+        </div>
+    </li>
+
+
 
     <!-- FOURNISSEUR -->
     <li class="nav-item">
@@ -162,11 +178,14 @@
             <span><i class="bi bi-truck me-2"></i> Fournisseurs</span>
             <i class="bi bi-chevron-down small"></i>
         </a>
-        <div class="collapse <?= in_array($vue, ['fournisseur', 'paiement_fournisseur', 'livraison_fournisseur']) ? 'show' : '' ?>" id="fournisseurMenu">
+        <div class="collapse <?= in_array($vue, ['fournisseur', 'paiement_fournisseur', 'livraison_fournisseur','commande']) ? 'show' : '' ?>" id="fournisseurMenu">
             <ul class="nav flex-column ms-3">
                 <li><a class="nav-link <?= $vue === 'fournisseur' ? 'active' : '' ?>" href="app.php?vue=fournisseur">Liste Fournisseurs</a></li>
+                  <li><a class="nav-link <?= $vue === 'commande' ? 'active' : '' ?>" href="app.php?vue=commande">Commandes</a>
                 <li><a class="nav-link <?= $vue === 'paiement_fournisseur' ? 'active' : '' ?>" href="app.php?vue=paiement_fournisseur">Paiements Fournisseurs</a></li>
                 <li><a class="nav-link <?= $vue === 'livraison_fournisseur' ? 'active' : '' ?>" href="app.php?vue=livraison_fournisseur">Livraisons Fournisseurs</a></li>
+               
+    </li>
             </ul>
         </div>
     </li>
@@ -177,10 +196,10 @@
             <span><i class="bi bi-person-lines-fill me-2"></i> Clients</span>
             <i class="bi bi-chevron-down small"></i>
         </a>
-        <div class="collapse <?= in_array($vue, ['client', 'achat_client', 'paiement_client','prixclient']) ? 'show' : '' ?>" id="clientMenu">
+        <div class="collapse <?= in_array($vue, ['client', 'achat', 'paiement_client','prixclient']) ? 'show' : '' ?>" id="clientMenu">
             <ul class="nav flex-column ms-3">
                 <li><a class="nav-link <?= $vue === 'client' ? 'active' : '' ?>" href="app.php?vue=client">Liste Clients</a></li>
-                <li><a class="nav-link <?= $vue === 'achat_client' ? 'active' : '' ?>" href="app.php?vue=achat_client">Achats Clients</a></li>
+                <li><a class="nav-link <?= $vue === 'achat' ? 'active' : '' ?>" href="app.php?vue=achat">Achats Clients</a></li>
                 <li><a class="nav-link <?= $vue === 'paiement_client' ? 'active' : '' ?>" href="app.php?vue=paiement_client">Paiements Clients</a></li>
                 <li> <a class="nav-link <?= $vue === 'prixclient' ? 'active' : '' ?>" href="app.php?vue=prixclient"> Prix Par Client </a>
     </li>
@@ -189,14 +208,16 @@
     </li>
 
     <!-- AUTRES SECTIONS -->
-    <li class="nav-item">
-        <a class="nav-link <?= $vue === 'commande' ? 'active' : '' ?>" href="app.php?vue=commande">
-            <i class="bi bi-cart-check me-2"></i> Commandes
-        </a>
-    </li>
+   
     <li class="nav-item">
         <a class="nav-link <?= $vue === 'stock' ? 'active' : '' ?>" href="app.php?vue=stock">
             <i class="bi bi-boxes me-2"></i> Gestion de stock
+        </a>
+    </li>
+
+     <li class="nav-item">
+        <a class="nav-link <?= $vue === 'operation' ? 'active' : '' ?>" href="app.php?vue=operation">
+            <i class="bi bi-boxes me-2"></i> Operation Compte
         </a>
     </li>
     <li class="nav-item">
@@ -306,8 +327,11 @@
                 include('views/paimentfournisseur/create.php');
             } elseif ($vue === 'update_paiement_fournisseur') {
                 include('views/paimentfournisseur/update.php');
+            }elseif ($vue === 'completer') {
+                include('views/paimentfournisseur/completer.php');
             }
-
+            
+            
 
                   elseif ($vue === 'livraison_fournisseur') {
                 include('views\livraisonforunisseur\index.php');
@@ -316,6 +340,74 @@
             } elseif ($vue === 'update_livraison_fournisseur') {
                 include('views/livraisonforunisseur/update.php');
             }
+
+            elseif ($vue === 'stock') {
+                include('views\mouvementstock\index.php');
+            } elseif ($vue === 'operation') {
+                include('views\mouvementstock\operation.php');
+            }
+             elseif ($vue === 'compte') {
+                include('views\mouvementstock\compte.php');
+            }
+
+
+
+                   elseif ($vue === 'client') {
+                include('views\client\index.php');
+            } elseif ($vue === 'create_client') {
+                include('views/client/create.php');
+            } elseif ($vue === 'update_client') {
+                include('views/client/update.php');
+            }
+
+            
+                   elseif ($vue === 'achat') {
+                include('views\achat\index.php');
+            } elseif ($vue === 'create_achat') {
+                include('views/achat/create.php');
+            } elseif ($vue === 'update_achat') {
+                include('views/achat/update.php');
+            }
+            elseif ($vue === 'typeachat') {
+                include('views\achat\typesachat.php');
+               
+            }
+
+             elseif ($vue === 'achatgros') {
+                include('views\achat\typeachat\engros\existclient.php');
+            }
+             elseif ($vue === 'achatdetail') {
+                include('views\achat\typeachat\detail\existclient.php');
+            }
+             elseif ($vue === 'newachatdetail') {
+                include('views\achat\typeachat\detail\newclient.php');
+            }
+             elseif ($vue === 'newachatgros') {
+                include('views\achat\typeachat\engros\newclient.php');
+            }
+
+            
+
+
+                  elseif ($vue === 'paiement_client') {
+                include('views\paimentclient\index.php');
+            } elseif ($vue === 'create_paimentclient') {
+                include('views\paimentclient\create.php');
+            } elseif ($vue === 'update_paimentclient') {
+                include('views/paimentclient/update.php');
+            }
+
+
+                 elseif ($vue === 'derive') {
+                include('views\produit_fils/index.php');
+            } elseif ($vue === 'create_derive') {
+                include('views\produit_fils\create.php');
+            } elseif ($vue === 'update_derive') {
+                include('views/produit_fils/update.php');
+            }
+
+
+           
 
             // 
             // autres vues possibles...

@@ -7,7 +7,7 @@ $fournisseur = $fournisseurdb->readAll();
   <!-- HEADER VISUEL avec forme décorative -->
  
     <h1 style="margin: 0; font-size: 2.8rem; font-weight: 700; text-align: center; text-shadow: 0 2px 6px rgba(0,0,0,0.3);">
-      Gestion des Conditionnements
+      Gestion des Fournisseur
     </h1>
     <p style="text-align: center; margin-top: 0.6rem; font-size: 1.2rem; color: #93c5fd; text-shadow: 0 1px 3px rgba(0,0,0,0.2);">
       Retrouvez ici la liste des fournisseur disponibles. Utilisez la barre de recherche pour filtrer rapidement.

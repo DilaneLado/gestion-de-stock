@@ -1,250 +1,197 @@
 <?php 
-  require_once 'service.php';
-  if (isset($_SESSION['error'])) {
-    $package->getErrorMessage($_SESSION['error']);
-    unset($_SESSION['error']);
-  }
+require_once 'service.php';
+if (isset($_SESSION['error'])) {
+  $package->getErrorMessage($_SESSION['error']);
+  unset($_SESSION['error']);
+}
 ?>
 
 <!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <title>Accueil - Application Gestion de Stock</title>
+  <title>Accueil - Gestion de Stock</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
   <style>
     body {
-      background-color: #121212;
+      background-color: #0e0e0e;
       color: #eaeaea;
       font-family: 'Segoe UI', sans-serif;
     }
 
-    .bg-dark-blue {
-      background-color: #1f2d3d !important;
-    }
-
-    .navbar-dark .navbar-brand,
-    .navbar-dark .nav-link {
-      color: #fff;
-    }
-
-    .navbar-dark .nav-link:hover {
-      color: #ffc107;
-    }
-
-    .hero {
-      padding: 80px 0;
+    .hero-section {
+      padding: 100px 0;
+      font-family: Arial, sans-serif;
+    justify-content: center;
+    align-items: center;
+    max-height:150vh;
+    background-image:linear-gradient(rgba(0, 0, 0, 0.5),rgba(0, 0, 0, 0.53)),url('image/leo.jpeg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
       text-align: center;
-      background: linear-gradient(180deg, #1f2d3d 0%, #121212 100%);
-      color: white;
     }
 
-    .hero h1 {
-      font-size: 2.8rem;
+    .hero-section h1 {
+      font-size: 3rem;
+      font-weight: bold;
       margin-bottom: 20px;
     }
 
-    .hero p {
+    .hero-section p {
       font-size: 1.2rem;
-      color: #ccc;
+      color: #aaa;
+      margin-bottom: 30px;
     }
 
-    .btn-primary {
+    .btn-yellow {
       background-color: #ffc107;
       color: #121212;
+      font-weight: bold;
       border: none;
     }
 
-    .btn-primary:hover {
+    .btn-yellow:hover {
       background-color: #e0a800;
     }
 
-    .kpi-card {
-      background-color: #1e1e2f;
-      border-radius: 1rem;
-      padding: 1.5rem;
-      text-align: center;
-      box-shadow: 0 0 10px rgba(0,0,0,0.3);
-      transition: 0.3s ease;
-    }
-
-    .kpi-card:hover {
-      transform: scale(1.03);
-    }
-
-    .kpi-value {
-      font-size: 2.2rem;
-      font-weight: bold;
-      color: #ffc107;
-    }
-
-    .kpi-label {
-      color: #ccc;
-      font-size: 1rem;
-    }
-
-    .preview-section {
+    .features {
       background-color: #1a1a2a;
+      padding: 60px 20px;
+    }
+
+    .feature-box {
+      background-color: #222233;
       border-radius: 1rem;
       padding: 2rem;
-      margin-top: 2rem;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
     }
 
-    .product-card {
-      background-color: #2a2a3d;
-      border: none;
-      border-radius: 1rem;
-      overflow: hidden;
+    .feature-box:hover {
+      transform: translateY(-5px);
     }
 
-    .product-card img {
-      height: 140px;
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .card-title, .card-text {
-      color: #eaeaea;
+    .feature-icon {
+      font-size: 2rem;
+      color: #ffc107;
+      margin-bottom: 15px;
     }
 
     footer {
-      background-color: #1f2d3d;
-      color: #ccc;
+      background-color: #121212;
+      color: #777;
+      padding: 30px 0;
     }
 
-    footer a {
-      color: #ffc107;
-      text-decoration: none;
+    .modal-content {
+      background-color: #1f1f2f;
+      color: white;
+      border: none;
     }
 
-    .auth-container {
+    .modal-header {
+      border-bottom: 1px solid #444;
+    }
+
+    .form-control {
       background-color: #2b2b3d;
-      border-radius: 1rem;
-      padding: 2rem;
+      border: none;
+      color: white;
     }
 
-    .auth-title {
-      color: #ffc107;
+    .form-control:focus {
+      background-color: #33334d;
+      color: white;
     }
   </style>
 </head>
-<body class="d-flex flex-column min-vh-100">
+<body>
 
-  <!-- NAVBAR -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark-blue">
-    <div class="container">
-      <a class="navbar-brand" href="#">Gestion de Stock</a>
-      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse justify-content-end" id="nav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link active" href="#">Accueil</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Tableau de bord</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Produits</a></li>
-          <li class="nav-item"><a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#loginModal">Entrées / Sorties</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- HERO -->
-  <section class="hero">
-    <div class="container">
-      <h1>Bienvenue sur la plateforme interne</h1>
-      <p>Connectez-vous pour accéder aux fonctionnalités de gestion des stocks, des produits, des entrées/sorties et bien plus.</p>
-      <button class="btn btn-primary btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">Se connecter</button>
-    </div>
-  </section>
-
-  <!-- KPIs -->
-  <div class="container my-5">
-    <div class="row g-4">
-      <div class="col-md-3">
-        <div class="kpi-card">
-          <div class="kpi-value">--</div>
-          <div class="kpi-label">Produits enregistrés</div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="kpi-card">
-          <div class="kpi-value">--</div>
-          <div class="kpi-label">Commandes en cours</div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="kpi-card">
-          <div class="kpi-value">--</div>
-          <div class="kpi-label">Alertes de stock</div>
-        </div>
-      </div>
-      <div class="col-md-3">
-        <div class="kpi-card">
-          <div class="kpi-value">--</div>
-          <div class="kpi-label">Fournisseurs</div>
-        </div>
-      </div>
-    </div>
+<!-- NAVBAR -->
+<nav class="navbar navbar-dark bg-black shadow-sm px-4 py-3">
+  <div class="container-fluid d-flex justify-content-between">
+    <span class="navbar-brand fs-4">🧊 Gestion Stock</span>
+    <button class="btn btn-yellow" data-bs-toggle="modal" data-bs-target="#loginModal">
+      Connexion
+    </button>
   </div>
+</nav>
 
-  <!-- Aperçu Produits -->
+<!-- HERO SECTION -->
+<section class="hero-section">
   <div class="container">
-    <h3 class="mb-4">Quelques produits (aperçu)</h3>
+    <h1>Bienvenue sur la plateforme de gestion de stock</h1>
+    <p>Visualisez, suivez et contrôlez vos produits, entrées et sorties en temps réel.</p>
+    <button class="btn btn-yellow btn-lg" data-bs-toggle="modal" data-bs-target="#loginModal">
+      Se connecter pour continuer
+    </button>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container">
     <div class="row g-4">
-      <div class="col-md-3">
-        <div class="card product-card">
-          <img src="images/produit1.jpg" alt="Produit">
-          <div class="card-body">
-            <h5 class="card-title">Produit A</h5>
-            <p class="card-text">Quantité : --</p>
-            <p class="card-text">Prix : -- Fcfa</p>
-          </div>
+      <div class="col-md-4">
+        <div class="feature-box text-center">
+          <div class="feature-icon"><i class="bi bi-box-seam"></i></div>
+          <h5>Suivi de Stock</h5>
+          <p>Gérez vos stocks en temps réel avec alertes sur les seuils critiques.</p>
         </div>
       </div>
-      <!-- autres produits -->
-    </div>
-  </div>
-
-  <!-- Aperçu tableau de bord -->
-  <div class="container preview-section mt-5 text-center">
-    <h3>Aperçu du système</h3>
-    <p>Visualisez vos stocks, suivez les entrées/sorties et accédez aux rapports dès connexion.</p>
-    <a class="btn btn-outline-light" data-bs-toggle="modal" data-bs-target="#loginModal">Voir le tableau de bord</a>
-  </div>
-
-  <!-- MODALE CONNEXION -->
-  <div class="modal fade" id="loginModal" tabindex="-1">
-    <div class="modal-dialog">
-      <div class="modal-content auth-container">
-        <div class="modal-header border-0">
-          <h5 class="modal-title auth-title">
-            <i class="bi bi-person-circle me-2"></i>Connexion Gestionnaire
-          </h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      <div class="col-md-4">
+        <div class="feature-box text-center">
+          <div class="feature-icon"><i class="bi bi-arrow-left-right"></i></div>
+          <h5>Entrées & Sorties</h5>
+          <p>Enregistrez les mouvements pour une traçabilité totale des produits.</p>
         </div>
-        <form action="controller/connexioncontroller.php" method="POST" class="fade-in">
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" name="email" placeholder="Votre email" required>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Mot de passe</label>
-            <input type="password" class="form-control" name="password" placeholder="Mot de passe" required>
-          </div>
-          <input type="submit" class="btn btn-primary w-100" value="Connexion">
-        </form>
+      </div>
+      <div class="col-md-4">
+        <div class="feature-box text-center">
+          <div class="feature-icon"><i class="bi bi-bar-chart-line"></i></div>
+          <h5>Statistiques</h5>
+          <p>Consultez les indicateurs clés : produits actifs, entrées, ruptures…</p>
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <!-- FOOTER -->
-  <footer class="text-center py-4 mt-auto">
-    <p class="mb-0">&copy; 2025 Plateforme interne de gestion de stock.</p>
-  </footer>
+<!-- MODAL CONNEXION -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content p-4">
+      <div class="modal-header border-0">
+        <h5 class="modal-title"><i class="bi bi-lock-fill me-2"></i>Connexion Gestionnaire</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <form action="controller/connexioncontroller.php" method="POST">
+        <div class="mb-3">
+          <label for="email" class="form-label">Email :</label>
+          <input type="email" class="form-control" id="email" name="email" placeholder="ex: admin@entreprise.com" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Mot de passe :</label>
+          <input type="password" class="form-control" id="password" name="password" placeholder="********" required>
+        </div>
+        <button type="submit" class="btn btn-yellow w-100">Connexion</button>
+      </form>
+    </div>
+  </div>
+</div>
 
-  <!-- JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- FOOTER -->
+<footer class="text-center">
+  <div class="container">
+    <p>&copy; 2025 Plateforme interne de gestion. Tous droits réservés.</p>
+    <small>Version 1.0 • Développé par Talla Lionel & Lado Dilane</small>
+  </div>
+</footer>
+
+<!-- JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

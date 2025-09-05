@@ -1,5 +1,6 @@
 <?php 
 $produits = $produitdb->readAll();
+$fournisseurs = $fournisseurdb->readAll();
 ?>
 
 <div class="form-container shadow" style="max-width: 950px; margin: auto;">
@@ -8,7 +9,16 @@ $produits = $produitdb->readAll();
       <i class="bi bi-cart-plus" style="font-size:3rem; color:#60a5fa;"></i>
       <div class="form-title">Créer un Bon de Commande</div>
     </div>
-
+  <div class="mb-4">
+      <label class="form-label" for="idfournisseur">Fournisseur</label>
+      <select class="form-select" name="idfournisseur" id="idfournisseur" required>
+        <?php foreach ($fournisseurs as $f): ?>
+          <option   style="background-color:black;color:white;" value="<?= htmlspecialchars($f->idfournisseur) ?>">
+            <?= htmlspecialchars($f->nom) ?>
+          </option>
+        <?php endforeach; ?>
+      </select>
+    </div>
     <div id="panierContainer">
       <div class="produit-item row g-3 mb-4 border-bottom pb-3">
         <div class="col-md-5">

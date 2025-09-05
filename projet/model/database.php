@@ -1,45 +1,32 @@
 <?php
-
 class Database {
     private $dsn, $username, $password;
+    private $pdo; // ✅ Connexion PDO persistante
 
     public function __construct() {
         $this->dsn = 'pgsql:host=localhost;dbname=exemple;port=5432';
         $this->username = 'postgres';
         $this->password = 'dilane'; 
+        $this->connect(); 
     }
 
-    private function chaineConnexion() {
-        $pdo = new PDO($this->dsn, $this->username, $this->password);
-        $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-        return $pdo;
+    private function connect() {
+        $this->pdo = new PDO($this->dsn, $this->username, $this->password);
+        $this->pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 
-    public function request($sql, $params =null) {
-        $pdo = $this->chaineConnexion();
-        $req = $pdo->prepare($sql);
-        if ($params == null) {
-            $req->execute();
-        } else {
-            $req->execute($params);
-        }
+    public function request($sql, $params = null) {
+        $req = $this->pdo->prepare($sql);
+        $req->execute($params);
         return $req;
     }
 
     public function recover($req, $one = true) {
-        $datas = null;
         $req->setFetchMode(PDO::FETCH_OBJ);
-        if ($one) {
-            $datas = $req->fetch();
-        } else {
-            $datas = $req->fetchAll();
-        }
-        return $datas;
+        return $one ? $req->fetch() : $req->fetchAll();
     }
 
-    // // Méthode pour tester la connexion
-
+    public function lastInsertId() {
+        return $this->pdo->lastInsertId();
+    }
 }
-
-
-?>

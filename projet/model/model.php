@@ -10,15 +10,20 @@ abstract class Model {
         $this->db = new Database();
     }
 
-    public function create(array $data) {
-        $columns = implode(', ', array_keys($data));
-        $placeholders = ':' . implode(', :', array_keys($data));
+   public function create(array $data) {
+    $columns = implode(', ', array_keys($data));
+    $placeholders = ':' . implode(', :', array_keys($data));
 
-        $sql = "INSERT INTO {$this->table} ($columns) VALUES ($placeholders)";
-        $stmt = $this->db->request($sql, $data);
+    $sql = "INSERT INTO {$this->table} ($columns) VALUES ($placeholders)";
+    $this->db->request($sql, $data);
 
-        return $stmt->rowCount() > 0 ? $this->db->recover($stmt) : false; // Retourne l'ID ou false
+     try {
+        return $this->db->lastInsertId();
+    } catch (PDOException $e) {
+        return null; // ou false, ou ne rien retourner
     }
+}
+
 
     public function readAll() {
         $sql = "SELECT * FROM {$this->table}";

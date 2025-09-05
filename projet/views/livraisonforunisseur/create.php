@@ -1,5 +1,5 @@
 <?php 
-$commande = $commandedb->ReadAll();
+$commande = $commandedb->ReadDetailsCommande();
 $fournisseurs = $fournisseurdb->readAll();
 
 // var_dump($commande);
@@ -14,7 +14,7 @@ $fournisseurs = $fournisseurdb->readAll();
     </div>
 
     <div class="d-flex justify-content-end m-3">
-      <a href="app.php?vue=livraisons">Voir les livraisons</a>
+      <a href="app.php?vue=livraison_fournisseur">Voir les livraisons</a>
     </div>
 
     <!-- Recherche fournisseur -->
@@ -24,7 +24,7 @@ $fournisseurs = $fournisseurdb->readAll();
     <div class="mb-4">
       <label class="form-label" for="idfournisseur">Fournisseur</label>
       <select class="form-select" name="idfournisseur" id="idfournisseur" required>
-        <option value="">Sélectionner un fournisseur</option>
+       
         <?php foreach ($fournisseurs as $f): ?>
           <option value="<?= htmlspecialchars($f->idfournisseur) ?>">
             <?= htmlspecialchars($f->nom) ?>
@@ -44,7 +44,7 @@ $fournisseurs = $fournisseurdb->readAll();
           <option value="<?= htmlspecialchars($p->idcommande) ?>"
                   data-produit="<?= htmlspecialchars($p->id_produit) ?>"
                   data-qte="<?= htmlspecialchars($p->qte) ?>">
-            <?= $p->nom . ' | Qte: ' . $p->qte ?>
+            <?= $p->nom_produit . ' | Qte: ' . $p->qte ?>
           </option>
         <?php endforeach; ?>
       </select>
@@ -54,7 +54,7 @@ $fournisseurs = $fournisseurdb->readAll();
     <div class="row g-3 mb-3">
       <div class="col-md-6">
         <label class="form-label">Quantité livrée</label>
-        <input type="text" class="form-control" id="quantite_livree" name="quantite_livree" readonly required>
+        <input type="text" class="form-control" id="quantite_livree" name="quantite_livree"  required>
       </div>
       <div class="col-md-6">
         <label class="form-label">Type Approvisionnement</label>
