@@ -1,0 +1,209 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    font-family: Arial, sans-serif;
+    background-color: #f4f7fc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-image:linear-gradient(rgba(0, 0, 0, 0.21),rgba(0,0,0,0.1)),url('../image/lib0.avif');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+ .navbar {
+            
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);  /* Larger shadow for floating effect */
+            background-color: white;
+            padding-left: 30px;
+            padding-right: 30px;
+            border-radius: 10px;  /* Rounded corners for a softer, floating look */
+            margin-left: 15px;
+            margin-right: 15px;
+            z-index: 1000;  /* Make sure it's on top of other elements */
+        }
+
+        /* Optional: Add hover effect to emphasize the floating look */
+        .navbar:hover {
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2); /* Increase shadow on hover */
+        }
+
+        /* Navbar Links - Reduced width for the other pages */
+        .navbar-nav .nav-item {
+            margin-left: 10px;
+            margin-right: 10px;
+        }
+
+        /* Padding for body to prevent content overlap with navbar */
+        body {
+            padding-top: 70px; /* Adjust this if necessary */
+        }
+
+        /* Main Content Styling */
+        .main-content {
+            padding: 20px;
+        }
+
+        /* Adjustments for the cards in main content */
+        .card {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .card-body {
+            text-align: center;
+        }
+
+        .card-title {
+            font-weight: bold;
+        }
+
+
+.card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    width: 250px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.05);
+}
+
+.card i {
+    font-size: 2rem;
+    color: #3498db;
+    margin-bottom: 10px;
+}
+
+.card h2 {
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+
+
+
+
+/* formulaire  */
+
+/* Basic Reset */
+
+
+.form-container {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.1);
+    width: 400px;
+}
+.form-container h2 {
+    margin-bottom: 20px;
+    font-weight: 600;
+    font-size: 24px;
+    text-align: center;
+}
+.form-group {
+    margin-bottom: 15px;
+}
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #fafafa;
+    outline: none;
+}
+.form-group input:focus {
+    border-color: #6200ee;
+}
+.form-group button {
+    width: 100%;
+    padding: 10px;
+    background-color: #6200ee;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.form-group button:hover {
+    background-color: #3700b3;
+}
+
+
+/* tableau */
+
+
+     .search-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            table-layout: fixed;
+        }
+        /* Effet de survol sur les lignes du tableau */
+        tbody tr:hover
+         {
+            background-color: #f1f1f1;
+        }
+        tbody{
+            background-color: #ccc;
+        }
+     
+
+   tr
+         {
+            background-color: #f1f1f173;
+        }
+          tr:hover
+         {
+            background-color: #f1f1f1d6;
+        }
+
+    .suspendu {
+        background-color: #f8d7da; /* Rouge clair */
+        color: #721c24;
+    }
+
+    .actif {
+        background-color: #d4edda; /* Vert clair */
+        color: #155724;
+    }
+
+    .suspendu td {
+        font-weight: bold;
+    }
+
+
